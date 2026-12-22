@@ -21,3 +21,7 @@ Add a call to `WA.add({...})` in one of the files in `components/`:
 | `wide`, `full` | Optional: double-width card, edge-to-edge preview |
 | `font` | Optional: Google Font the component uses |
 | `demo` | Optional: script that runs only in the preview |
+
+## Licence
+
+[MIT](LICENSE). Free to use, including in commercial projects, as long as the copyright notice stays with the code.
