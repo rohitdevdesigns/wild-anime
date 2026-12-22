@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Anime components</title>
+<meta name="description" content="A library of animated, anime-style UI components for web designers. Preview each one live, recolour it, and copy the HTML, CSS and JavaScript.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-world="shadow">
+<a class="skip" href="#library">Skip to components</a>
+
+<header class="hero" id="top">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 4 13 34 20 17 27 34 38 4 30 10 26 21 20 7 14 21 10 10Z"/></svg>Wild Anime</a>
+    <a href="#library">Components</a>
+    <a href="#use">How to use</a>
+  </nav>
+  <div class="pitch">
+    <h1>Anime UI for your next website</h1>
+    <p>Pick a component, change its colours, copy the code. Plain HTML, CSS and JavaScript, so it works in any project.</p>
+    <a class="cta" href="#library">Browse components</a>
+  </div>
+  <div class="worlds" id="worlds" role="group" aria-label="Choose a world"></div>
+</header>
+
+<main id="library">
+  <div class="tools">
+    <label class="search"><span class="sr">Search components</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.3 12.5L20 21M10 3a7 7 0 0 1 4.3 12.5"/></svg>
+      <input id="search" type="search" placeholder="Search components" autocomplete="off"></label>
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+  </div>
+  <p class="sr" id="count" role="status"></p>
+  <div id="chapters"></div>
+  <div class="empty" id="empty" hidden>
+    <h2>Nothing here yet</h2>
+    <p>No component matches that search.</p>
+    <button type="button" id="reset">Show everything</button>
+  </div>
+</main>
+
+<section class="use" id="use">
+  <h2>From here to your site in three steps</h2>
+  <ol>
+    <li><h3>Pick and recolour</h3><p>Open any component and set its colours. The preview and the code change together.</p></li>
+    <li><h3>Copy the code</h3><p>Copy everything at once, or take the HTML, CSS and JavaScript separately. You can also download a ready page.</p></li>
+    <li><h3>Paste it in</h3><p>Class names start with <code>wa-</code>, so they stay clear of your own styles. Effects calm down for visitors who prefer less motion.</p></li>
+  </ol>
+</section>
+
+<footer>
+  <strong>Wild Anime</strong>
+  <p>All artwork here is original and drawn in code. No characters, logos or footage from any series.</p>
+  <a href="#top">Back to top</a>
+</footer>
+
+<dialog id="detail" aria-labelledby="d-name">
+  <div class="d-stage" id="d-stage"></div>
+  <div class="d-side">
+    <button type="button" class="d-close" id="d-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button>
+    <h2 id="d-name"></h2>
+    <p id="d-about"></p>
+    <form id="d-colors" aria-label="Colours"></form>
+    <div class="d-actions">
+      <button type="button" class="cta" id="d-copy">Copy all code</button>
+      <button type="button" id="d-download">Download page</button>
+      <button type="button" id="d-reset">Reset colours</button>
+    </div>
+    <div class="tabs" id="d-tabs" role="tablist" aria-label="Code"></div>
+    <div class="code" id="d-panel" role="tabpanel" aria-labelledby="tab-html"><button type="button" id="d-copy-part">Copy</button><pre tabindex="0"><code id="d-code"></code></pre></div>
+    <p class="d-font" id="d-font"></p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<noscript><p style="padding:24px">This library needs JavaScript to show its live previews.</p></noscript>
+<script src="scene.js"></script>
+<script src="registry.js"></script>
+<script src="components/shadow.js"></script>
+<script src="components/sky.js"></script>
+<script src="components/throne.js"></script>
+<script src="components/ink.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
