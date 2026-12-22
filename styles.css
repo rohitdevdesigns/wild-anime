@@ -107,7 +107,7 @@ a { color: inherit; }
 body > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 34px max(5vw, 16px, calc((100vw - 1320px) / 2)); color: #fff; background: var(--panel); }
 body > footer strong { font: 400 20px "Dela Gothic One", Impact, sans-serif; }
 body > footer p { flex: 1 1 320px; font-size: 16px; }
-body > footer a { display: inline-grid; align-items: center; min-height: 44px; font-weight: 700; }
+body > footer > a { display: inline-grid; align-items: center; min-height: 44px; font-weight: 700; }
 
 /* Detail */
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }

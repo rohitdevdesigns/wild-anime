@@ -5,9 +5,11 @@ const worldOf = (item) => WA.worlds.find((w) => w.id === item.world);
 const find = (id) => WA.items.find((item) => item.id === id);
 
 /* ---------- Code output ---------- */
+const NOTICE = 'Wild Anime, (c) 2026 rohitdevdesigns, MIT licence: https://github.com/rohitdevdesigns/wild-anime/blob/main/LICENSE';
 const recolour = (item, colors = {}) => item.vars.reduce(
   (css, [name, , value]) => css.replace(`${name}: ${value};`, `${name}: ${colors[name] || value};`), item.css);
 const snippet = (item, colors) => [
+  `<!-- ${NOTICE} -->`,
   item.html,
   `<style>\n${recolour(item, colors)}\n</style>`,
   item.js && `<script>\n${item.js}\n</script>`,
@@ -147,7 +149,11 @@ $('reset').addEventListener('click', () => { $('search').value = ''; setType('Al
 /* ---------- Detail dialog, linkable as #c/<id> ---------- */
 const dialog = $('detail');
 let current, colors, tab;
-const parts = () => ({ HTML: current.html, CSS: recolour(current, colors), JavaScript: current.js });
+const parts = () => ({
+  HTML: `<!-- ${NOTICE} -->\n${current.html}`,
+  CSS: `/* ${NOTICE} */\n${recolour(current, colors)}`,
+  JavaScript: current.js && `/* ${NOTICE} */\n${current.js}`,
+});
 const showCode = () => {
   $('d-code').textContent = parts()[tab];
   $('d-panel').setAttribute('aria-labelledby', `tab-${tab.toLowerCase()}`);
