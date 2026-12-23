@@ -308,3 +308,109 @@ WA.add({
 });`,
   demo: `document.querySelector('.wa-toast-trigger').click()`
 });
+
+WA.add({
+  id: 'glass-nav', world: 'sky', type: 'Navigation', name: 'Glider nav bar', wide: true,
+  about: 'A site header whose marker glides to each link. Folds into a menu on phones.',
+  vars: [['--bar', 'Bar', '#ffffff'], ['--text', 'Text', '#17304f'], ['--active', 'Marker', '#ffb627']],
+  html: `<header class="wa-nav">
+  <a class="wa-nav-logo" href="#">Aerie</a>
+  <button type="button" aria-expanded="false" aria-controls="wa-nav-links">Menu</button>
+  <nav id="wa-nav-links" aria-label="Main">
+    <a href="#" aria-current="page">Home</a>
+    <a href="#">Guilds</a>
+    <a href="#">Maps</a>
+    <a href="#">Journal</a>
+  </nav>
+</header>`,
+  css: `.wa-nav {
+  --bar: #ffffff;
+  --text: #17304f;
+  --active: #ffb627;
+  position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  width: min(680px, 100%); padding: 0 40px 0 24px; color: var(--text); background: var(--bar);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+}
+.wa-nav a { color: inherit; font-weight: 700; text-decoration: none; }
+.wa-nav .wa-nav-logo { display: grid; align-items: center; min-height: 64px; font-size: 24px; font-weight: 900; }
+.wa-nav nav { position: relative; display: flex; }
+.wa-nav nav a { position: relative; display: grid; align-items: center; min-height: 64px; padding: 0 20px; }
+.wa-nav nav::before {
+  content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: var(--w, 0); background: var(--active);
+  transform: translateX(var(--x, 0)) skewX(-20deg); transition: transform .32s cubic-bezier(.2, 1.3, .4, 1), width .32s;
+}
+.wa-nav button { display: none; min-height: 44px; padding: 0 18px; font: inherit; font-weight: 700; color: var(--text); background: var(--active); border: 0; cursor: pointer; }
+.wa-nav :focus-visible { outline: 3px solid var(--text); outline-offset: -6px; }
+@media (max-width: 560px) {
+  .wa-nav { flex-wrap: wrap; padding-right: 20px; clip-path: none; }
+  .wa-nav button { display: block; }
+  .wa-nav nav { display: none; flex: 1 0 100%; padding-bottom: 12px; }
+  .wa-nav nav::before { content: none; }
+  .wa-nav button[aria-expanded="true"] + nav { display: grid; }
+  .wa-nav nav a { min-height: 48px; padding: 0 14px; }
+  .wa-nav nav a[aria-current] { background: var(--active); }
+}
+@media (prefers-reduced-motion: reduce) { .wa-nav nav::before { transition: none; } }`,
+  js: `document.querySelectorAll('.wa-nav').forEach((bar) => {
+  const nav = bar.querySelector('nav');
+  const button = bar.querySelector('button');
+  const glide = (link) => {
+    if (!link) return;
+    nav.style.setProperty('--x', link.offsetLeft + 'px');
+    nav.style.setProperty('--w', link.offsetWidth + 'px');
+  };
+  const rest = () => glide(nav.querySelector('[aria-current]'));
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('pointerenter', () => glide(link));
+    link.addEventListener('focus', () => glide(link));
+  });
+  nav.addEventListener('pointerleave', rest);
+  nav.addEventListener('focusout', rest);
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+  });
+  new ResizeObserver(rest).observe(nav); // also runs once at the start
+});`,
+  demo: `document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.closest('nav')){document.querySelector('[aria-current]').removeAttribute('aria-current');a.setAttribute('aria-current','page')}})`
+});
+
+WA.add({
+  id: 'login-panel', world: 'sky', type: 'Forms', name: 'Log-in panel',
+  about: 'A sign-in form with a scan line that sweeps the field you are in.',
+  vars: [['--accent', 'Accent', '#0a6fbd'], ['--panel', 'Panel', '#ffffff'], ['--text', 'Text', '#17304f']],
+  html: `<form class="wa-login">
+  <h2>Welcome back</h2>
+  <label for="wa-login-email">Email</label>
+  <div><input id="wa-login-email" name="email" type="email" autocomplete="email" required></div>
+  <label for="wa-login-pass">Password</label>
+  <div><input id="wa-login-pass" name="password" type="password" autocomplete="current-password" required></div>
+  <button type="submit">Log in</button>
+</form>`,
+  css: `.wa-login {
+  --accent: #0a6fbd;
+  --panel: #ffffff;
+  --text: #17304f;
+  box-sizing: border-box; width: 290px; max-width: 100%; padding: 20px 24px 22px;
+  color: var(--text); background: linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 8px no-repeat, var(--panel);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+}
+.wa-login h2 { margin: 4px 0 10px; font-size: 24px; line-height: 1.2; font-weight: 900; }
+.wa-login label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 15px; }
+.wa-login div { position: relative; overflow: hidden; margin-bottom: 10px; }
+.wa-login input {
+  box-sizing: border-box; width: 100%; height: 46px; padding: 0 12px; font: inherit; font-size: 16px; color: inherit;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border: 2px solid color-mix(in srgb, var(--text) 60%, var(--panel)); border-radius: 0; outline: none;
+}
+.wa-login input:focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.wa-login div::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent)); opacity: .45; transform: translateX(-60px) skewX(-20deg);
+}
+.wa-login div:focus-within::after { animation: wa-login-scan .55s ease-out; }
+.wa-login button { width: 100%; min-height: 50px; margin-top: 4px; font: inherit; font-size: 17px; font-weight: 900; color: var(--panel); background: var(--accent); border: 0; cursor: pointer; transition: background .15s; }
+.wa-login button:hover { background: var(--text); }
+.wa-login button:focus-visible { outline: 3px solid var(--text); outline-offset: -6px; }
+@keyframes wa-login-scan { to { transform: translateX(320px) skewX(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .wa-login div::after { animation: none !important; } }`,
+  demo: `document.querySelector('.wa-login button').addEventListener('click',e=>{e.preventDefault();e.target.form.reportValidity()})`
+});

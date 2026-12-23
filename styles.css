@@ -140,7 +140,6 @@ dialog::backdrop { background: #000b; }
 
 @media (max-width: 1040px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid .card:last-child { grid-column: span 2; }
   .tools { flex-direction: column; align-items: stretch; }
   .search { flex: none; }
 }
@@ -164,7 +163,7 @@ dialog::backdrop { background: #000b; }
 }
 @media (max-width: 680px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .grid .card, .grid .card:last-child { grid-column: auto; }
+  .grid .card.wide { grid-column: auto; }
   .search input { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

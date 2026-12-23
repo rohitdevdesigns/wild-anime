@@ -299,4 +299,80 @@ WA.add({
 @media (prefers-reduced-motion: reduce) { .wa-grimoire * { transition: none !important; } }`,
   demo: `document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})`
 });
+
+WA.add({
+  id: 'class-picker', world: 'throne', type: 'Forms', name: 'Class picker', wide: true,
+  about: 'Radio buttons as gilded cards. Use it for plans, roles or characters.',
+  vars: [['--gold', 'Gold', '#ffc94d'], ['--card', 'Card', '#3a0c18'], ['--chosen', 'Chosen', '#b3122a']],
+  html: `<fieldset class="wa-class">
+  <legend>Choose your class</legend>
+  <label><input type="radio" name="wa-class" value="blade" checked>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2 20 8 10 18 6 14 16 4ZM4 13 11 20 9 22 7 20 4 23 1 20 4 17 2 15Z"/></svg>
+    <b>Blade</b><span>Strikes first</span></label>
+  <label><input type="radio" name="wa-class" value="oracle">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 12Q12 0 23 12 12 24 1 12ZM12 7 9 12 12 17 15 12Z"/></svg>
+    <b>Oracle</b><span>Sees further</span></label>
+  <label><input type="radio" name="wa-class" value="warden">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1 21 4V12C21 18 17 21 12 23 7 21 3 18 3 12V4ZM12 5V19C15 17 17 15 17 12V6.5Z"/></svg>
+    <b>Warden</b><span>Never falls</span></label>
+</fieldset>`,
+  css: `.wa-class {
+  --gold: #ffc94d;
+  --card: #3a0c18;
+  --chosen: #b3122a;
+  box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  width: min(540px, 100%); min-width: 0; margin: 0; padding: 0; border: 0; color: #fff1cf;
+}
+.wa-class legend { margin-bottom: 30px; padding: 0; font-size: 22px; font-weight: 900; color: var(--gold); }
+.wa-class label {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 172px; padding: 14px 8px; text-align: center;
+  background: var(--card); outline: 2px solid color-mix(in srgb, var(--gold) 50%, var(--card)); cursor: pointer;
+  transition: transform .28s cubic-bezier(.2, 1.6, .4, 1), background .2s;
+}
+.wa-class input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wa-class svg { width: 54px; height: 54px; margin-bottom: 8px; fill: var(--gold); }
+.wa-class b { font-size: 19px; }
+.wa-class span { font-size: 15px; }
+.wa-class label:hover { background: color-mix(in srgb, var(--chosen) 45%, var(--card)); }
+.wa-class label:has(:checked) { background: var(--chosen); outline: 4px double var(--gold); outline-offset: 2px; transform: translateY(-8px); }
+.wa-class label:has(:checked)::after { content: ""; position: absolute; left: 50%; top: -11px; width: 16px; height: 16px; margin-left: -8px; background: linear-gradient(135deg, #fff 50%, var(--gold) 50%); transform: rotate(45deg); }
+.wa-class label:has(:checked) svg { fill: #fff; }
+.wa-class label:has(:focus-visible) { box-shadow: 0 0 0 11px #fff; }
+@media (max-width: 440px) {
+  .wa-class label { grid-template-columns: 44px 1fr; justify-items: start; column-gap: 16px; min-height: 54px; padding: 10px 18px; text-align: left; }
+  .wa-class svg { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+  .wa-class legend { margin-bottom: 16px; }
+  .wa-class { grid-template-columns: minmax(0, 1fr); padding: 0 8px; }
+  .wa-class label:has(:checked) { transform: none; }
+  .wa-class label:has(:checked)::after { left: auto; right: 24px; top: 50%; margin-top: -8px; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-class label { transition: none; } }`
+});
+
+WA.add({
+  id: 'tome-accordion', world: 'throne', type: 'Panels', name: 'Tome accordion',
+  about: 'Questions and answers that unfold one at a time. No JavaScript needed.',
+  vars: [['--gold', 'Gold', '#ffc94d'], ['--cover', 'Cover', '#4a0f1e'], ['--page', 'Page', '#f6e6c4']],
+  html: `<div class="wa-tome">
+  <details name="wa-tome" open><summary>Can I use this at work?</summary><p>Yes. Commercial projects are welcome.</p></details>
+  <details name="wa-tome"><summary>Do I need a framework?</summary><p>No. Paste it into any page.</p></details>
+  <details name="wa-tome"><summary>Can I change the colours?</summary><p>Yes. Edit the variables at the top.</p></details>
+</div>`,
+  css: `.wa-tome {
+  --gold: #ffc94d;
+  --cover: #4a0f1e;
+  --page: #f6e6c4;
+  display: grid; gap: 8px; width: 300px; max-width: 100%;
+}
+.wa-tome details { overflow: hidden; background: var(--cover); border: 2px solid var(--gold); }
+.wa-tome summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 6px 18px 6px 14px; box-sizing: border-box; font-weight: 700; line-height: 1.3; color: #fff1cf; list-style: none; cursor: pointer; }
+.wa-tome summary::-webkit-details-marker { display: none; }
+.wa-tome summary::after { content: ""; flex: none; width: 12px; height: 12px; background: var(--gold); transform: rotate(45deg); transition: transform .3s cubic-bezier(.2, 1.6, .4, 1); }
+.wa-tome [open] summary::after { transform: rotate(225deg) scale(1.35); }
+.wa-tome summary:hover { background: color-mix(in srgb, var(--gold) 18%, var(--cover)); }
+.wa-tome summary:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.wa-tome p { margin: 0; padding: 14px; line-height: 1.5; color: #2c0a12; background: var(--page); animation: wa-tome-open .3s cubic-bezier(.2, .9, .3, 1); }
+@keyframes wa-tome-open { from { clip-path: inset(0 0 100%); transform: translateY(-14px); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .wa-tome * { animation: none !important; } .wa-tome summary::after { transition: none; } }`
+});
 }

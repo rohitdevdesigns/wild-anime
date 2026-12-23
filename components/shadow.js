@@ -315,4 +315,103 @@ WA.add({
   });
 });`
 });
+
+WA.add({
+  id: 'quest-list', world: 'shadow', type: 'Forms', name: 'Daily quest list', wide: true,
+  about: 'A checklist that fills its bar as you tick, then stamps itself cleared.',
+  vars: [['--glow', 'Glow', '#4cc3ff'], ['--panel', 'Panel', '#071a3d'], ['--clear', 'Cleared', '#ffd84a']],
+  html: `<section class="wa-quest" aria-labelledby="wa-quest-title">
+  <header><h2 id="wa-quest-title">Daily quest</h2><span class="wa-quest-count" role="status"></span></header>
+  <div class="wa-quest-bar" aria-hidden="true"><i></i></div>
+  <label><input type="checkbox" checked><span>Sketch for twenty minutes</span></label>
+  <label><input type="checkbox"><span>Fix one small thing</span></label>
+  <label><input type="checkbox"><span>Share your progress</span></label>
+  <strong class="wa-quest-stamp" aria-hidden="true">Cleared</strong>
+</section>`,
+  css: `.wa-quest {
+  --glow: #4cc3ff;
+  --panel: #071a3d;
+  --clear: #ffd84a;
+  position: relative; box-sizing: border-box; width: min(460px, 100%); padding: 22px 24px 16px;
+  color: #eaf7ff; border: 2px solid var(--glow);
+  background:
+    linear-gradient(45deg, transparent 17px, var(--glow) 17px 20px, transparent 20px) 0 100% / 30px 30px no-repeat border-box,
+    linear-gradient(225deg, transparent 17px, var(--glow) 17px 20px, transparent 20px) 100% 0 / 30px 30px no-repeat border-box,
+    var(--panel);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+.wa-quest header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-right: 14px; }
+.wa-quest h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+.wa-quest-count { font-weight: 700; color: var(--glow); font-variant-numeric: tabular-nums; }
+.wa-quest-bar { height: 10px; margin: 14px 0 8px; background: color-mix(in srgb, var(--glow) 22%, transparent); }
+.wa-quest-bar i { display: block; height: 100%; background: var(--glow); transform: scaleX(var(--done, 0)); transform-origin: left; transition: transform .35s cubic-bezier(.2, .9, .3, 1); }
+.wa-quest label { display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 17px; cursor: pointer; }
+.wa-quest input {
+  appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0;
+  border: 2px solid var(--glow); cursor: pointer;
+}
+.wa-quest input::before { content: ""; width: 14px; height: 14px; background: var(--glow); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transform: scale(0) rotate(-90deg); transition: transform .25s cubic-bezier(.2, 1.8, .4, 1); }
+.wa-quest input:checked::before { transform: scale(1.15); }
+.wa-quest input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.wa-quest input:checked + span { opacity: .72; text-decoration: line-through; text-decoration-color: var(--glow); }
+.wa-quest-stamp {
+  position: absolute; right: 26px; bottom: 26px; padding: 6px 16px; font-size: 24px; font-weight: 900; line-height: 1.2;
+  color: var(--clear); background: var(--panel); border: 4px solid var(--clear); transform: rotate(-11deg); visibility: hidden; pointer-events: none;
+}
+.wa-quest.is-clear .wa-quest-stamp { visibility: visible; animation: wa-quest-stamp .3s cubic-bezier(.3, 0, .2, 1); }
+@keyframes wa-quest-stamp { from { transform: rotate(8deg) scale(3); opacity: 0; } 70% { transform: rotate(-11deg) scale(.9); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wa-quest *, .wa-quest *::before { animation: none !important; transition: none !important; } }`,
+  js: `document.querySelectorAll('.wa-quest').forEach((quest) => {
+  const boxes = [...quest.querySelectorAll('input')];
+  const update = () => {
+    const done = boxes.filter((box) => box.checked).length;
+    quest.style.setProperty('--done', done / boxes.length);
+    quest.querySelector('.wa-quest-count').textContent = done + ' of ' + boxes.length + ' done';
+    quest.classList.toggle('is-clear', done === boxes.length);
+  };
+  quest.addEventListener('change', update);
+  update();
+});`
+});
+
+WA.add({
+  id: 'aura-switch', world: 'shadow', type: 'Forms', name: 'Aura switch',
+  about: 'On and off toggles. The gem spins across and its track catches fire.',
+  vars: [['--glow', 'Aura', '#7a5cff'], ['--hot', 'Core', '#c9f1ff'], ['--off', 'Off', '#2a3566']],
+  html: `<div class="wa-switches">
+  <label class="wa-switch"><span>Night mode</span><input type="checkbox" role="switch" checked></label>
+  <label class="wa-switch"><span>Sound effects</span><input type="checkbox" role="switch"></label>
+</div>`,
+  css: `.wa-switches {
+  --glow: #7a5cff;
+  --hot: #c9f1ff;
+  --off: #2a3566;
+  display: grid; gap: 18px; width: 260px; max-width: 100%;
+}
+.wa-switch { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; font-size: 18px; font-weight: 700; color: #fff; cursor: pointer; }
+.wa-switch input {
+  appearance: none; position: relative; flex: none; width: 82px; height: 36px; margin: 0;
+  background: var(--off); cursor: pointer; transition: background .2s;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.wa-switch input::before {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: var(--hot);
+  clip-path: polygon(0 100%, 0 60%, 14% 74%, 22% 36%, 34% 66%, 46% 22%, 56% 60%, 70% 10%, 78% 48%, 92% 0, 100% 30%, 100% 100%);
+}
+.wa-switch input::after {
+  content: ""; position: absolute; left: 14px; top: 7px; width: 22px; height: 22px;
+  background: linear-gradient(135deg, #fff 50%, #b9c4ee 50%); transform: rotate(45deg) scale(.8);
+  transition: left .3s cubic-bezier(.2, 1.5, .4, 1), transform .3s;
+}
+.wa-switch input:checked { background: var(--glow); }
+.wa-switch input:checked::before { opacity: .55; animation: wa-switch-burn .36s steps(1) infinite; }
+.wa-switch input:checked::after { left: 46px; transform: rotate(225deg) scale(.8); }
+.wa-switch:focus-within:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 5px; }
+@keyframes wa-switch-burn {
+  33% { clip-path: polygon(0 100%, 0 74%, 12% 48%, 24% 70%, 36% 30%, 44% 62%, 58% 26%, 68% 56%, 80% 14%, 90% 44%, 100% 6%, 100% 100%); }
+  66% { clip-path: polygon(0 100%, 0 50%, 16% 80%, 26% 44%, 32% 72%, 48% 34%, 60% 68%, 72% 24%, 84% 58%, 94% 12%, 100% 40%, 100% 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .wa-switch input, .wa-switch input::before, .wa-switch input::after { animation: none !important; transition: none; } }`
+});
 }
